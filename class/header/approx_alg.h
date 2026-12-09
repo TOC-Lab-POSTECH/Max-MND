@@ -62,6 +62,12 @@ private:
         int count;
     };
 
+    struct XNode {
+        int point_count;
+        std::size_t first_child = 0; // Zero if terminal. Children are stored consecutively.
+        std::vector<YBin> bins;       // Empty at light nodes.
+    };
+
     static void append_bin(std::vector<YBin>& bins, YBin next, int merge_limit);
     int query_grid(const RangeTree& oracle, const GridRectangle& rectangle);
     void build_children(const RangeTree& oracle, std::size_t node,
@@ -71,8 +77,8 @@ private:
     int delta_;
     int grid_size_ = 1;
     std::uint64_t oracle_queries_ = 0;
-    // Binary-heap indexing: root at 1, leaves at [grid_size_, 2 * grid_size_).
-    std::vector<std::vector<YBin>> bins_;
+    // Only nodes reached by the threshold-based construction are stored.
+    std::vector<XNode> nodes_;
 };
 
 ApproxResult approximate_mnd(const RangeTree& oracle, int n, int delta, double epsilon);
