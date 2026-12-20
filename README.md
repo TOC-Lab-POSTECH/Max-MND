@@ -1,10 +1,19 @@
 # Maximum Numerical Discrepancy (Max-MND)
 
-This repository provides an exact algorithm and two approximation algorithms for the Maximum Numerical Discrepancy (Max-MND) problem. Given a set `P` of `n` points on a two-dimensional grid, the goal is to find an axis-aligned rectangle `R` that maximizes the absolute difference between the number of points inside `R` and the expected count under a uniform distribution. The expected count is `n` times the fraction of the grid domain's area covered by `R`.
+This repository provides C++17 implementations of one exact algorithm and two approximation algorithms for the **Maximum Numerical Discrepancy** problem. The experiment runner compares the rectangles found by the three methods on the same point set and records their discrepancy and running time.
 
-The two approximation algorithms use ε-sampling with ε-covers and the Range Counting Oracle (RCO) model, respectively. All implementations are written in C++17 and support research experiments that compare runtime and discrepancy across input sizes.
+Given a set $P$ of $n$ points in the square $[0,\Delta]^2$, the goal is to find an axis-aligned rectangle $R$ that maximizes
+
+$$
+D(R) = \left|\, |P \cap R| - n \frac{\operatorname{area}(R)}{\Delta^2} \,\right|.
+$$
+
+The first term inside the absolute value counts the points in $R$. The second gives the expected count under a uniform distribution over the square. A rectangle can therefore have high discrepancy either because it contains more points than expected or because it contains fewer.
 
 ## Requirements
+
+- A C++17 compiler and standard library with floating-point `std::from_chars` support.
+- The macOS instructions below use GNU GCC 15, available through Homebrew. The benchmark builds directly from the C++ sources. [Homebrew GCC 15](https://formulae.brew.sh/formula/gcc@15)
 
 ## Data Structure & Algorithm
 ## Range Counting Oracle Data structure
