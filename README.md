@@ -5,7 +5,7 @@ This repository provides C++17 implementations of one exact algorithm and two ap
 Given a set $P$ of $n$ points in the square $[0,\Delta]^2$, the goal is to find an axis-aligned rectangle $R$ that maximizes
 
 $$
-D(R) = \left|\, |P \cap R| - n \frac{\operatorname{area}(R)}{\Delta^2} \,\right|.
+D(R) = \left| |P \cap R| - n \frac{\mathrm{area}(R)}{\Delta^2} \right|.
 $$
 
 The first term inside the absolute value counts the points in $R$. The second gives the expected count under a uniform distribution over the square. A rectangle can therefore have high discrepancy either because it contains more points than expected or because it contains fewer.
