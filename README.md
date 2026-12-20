@@ -20,8 +20,8 @@ The first term inside the absolute value counts the points in $R$. The second gi
 | Method | Implementation |
 | --- | --- |
 | Exact algorithm | `class/source/exact_alg.cpp` |
-| ε-sample + ε-cover | `class/source/sampling.cpp` |
-| Range Counting Oracle approximation | `class/source/approx_alg.cpp`, `class/source/RCO.cpp` |
+| ε-sampling based approximation | `class/source/sampling.cpp` |
+| Range Counting Oracle based approximation | `class/source/approx_alg.cpp`, `class/source/RCO.cpp` |
 
 ### Range Counting Oracle Data structure
 
